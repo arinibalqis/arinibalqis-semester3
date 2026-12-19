@@ -1,149 +1,171 @@
-## TP8 — Character Manager Sprint #3
-### MainWindow, Data Dinamis, dan Analisis MVC
+# Character Manager – TP10
 
-Mata Kuliah: Java Visual Programming (SIH-6406)  
-Nama: Arini Balqis  
-NIM: 253303621263  
-Universitas: Universitas Prima Indonesia
+## Character Manager Sprint #4
+### Theming, Properti Komponen & Analisis MVC
 
-### 1. Deskripsi TP8
+**Mata Kuliah:** Java Visual (SIH-6406)  
+**CPMK:** 2  
+**SCPMK:** 4
 
-Pada TP8, aplikasi Character Manager dikembangkan dari program berbasis console menjadi aplikasi berbasis Graphical User Interface (GUI) menggunakan Java Swing.
+## Identitas Mahasiswa
 
-Pengembangan ini bertujuan untuk memahami pembuatan jendela aplikasi, menampilkan data karakter secara dinamis, menghitung statistik karakter, serta menerapkan konsep Model-View-Controller (MVC).
-
-### 2. Fitur yang Diimplementasikan
-
-Beberapa fitur yang ditambahkan pada TP8 adalah:
-
-1. **MainWindow:** Membuat jendela utama aplikasi dengan menggunakan `JFrame`.
-2. **Data Dinamis:** Menampilkan daftar karakter menggunakan perulangan `for`, sehingga jumlah karakter tidak ditentukan melalui JLabel satu per satu.
-3. **Statistik Total Karakter:** Menampilkan jumlah seluruh karakter yang tersimpan di `CharacterManager`.
-4. **Statistik Rata-rata Level:** Menghitung rata-rata level seluruh karakter secara otomatis.
-5. **SwingUtilities.invokeLater():** Menjalankan pembuatan GUI melalui Event Dispatch Thread (EDT).
-6. **ScrollPane:** Memungkinkan daftar karakter tetap dapat dilihat ketika jumlah data bertambah.
-
-### 3. Struktur File TP8
-
-```text
-src/
-└── com/
-    └── unpri/
-        └── charactermanager/
-            ├── model/
-            │   ├── Character.java
-            │   ├── CharacterType.java
-            │   └── CharacterManager.java
-            │
-            ├── view/
-            │   └── MainWindow.java
-            │
-            └── Main.java
-```
-
-**Keterangan:**
-
-- `Character.java` mengelola atribut dan informasi setiap karakter.
-- `CharacterType.java` menentukan tipe karakter.
-- `CharacterManager.java` mengelola kumpulan karakter dan perhitungan statistik.
-- `MainWindow.java` bertanggung jawab menampilkan data karakter dalam GUI.
-- `Main.java` membuat data karakter dan menjalankan aplikasi.
-
-### 4. Implementasi MainWindow
-
-Class `MainWindow` berada pada package `view` dan menggunakan inheritance dengan `extends JFrame`.
-
-Data karakter ditampilkan menggunakan perulangan `for` berdasarkan hasil pemanggilan `getAllCharacters()` dari `CharacterManager`.
-
-Statistik rata-rata level diperoleh melalui method `getAverageLevel()`. Dengan demikian, informasi yang ditampilkan berasal dari data yang dikelola oleh Model, bukan ditulis secara manual satu per satu.
-
-### 5. Data Karakter yang Digunakan
-
-| No. | Nama Karakter | Tipe | Level |
-|---:|---|---|---:|
-| 1 | Arthur | WARRIOR | 10 |
-| 2 | Merlin | MAGE | 15 |
-| 3 | Robin | ARCHER | 8 |
-| 4 | Lancelot | WARRIOR | 12 |
-| 5 | Luna | MAGE | 9 |
-| 6 | Shadow | ASSASSIN | 11 |
-
-Jumlah karakter: **6**
-
-Rata-rata level:
-
-\[
-\frac{10+15+8+12+9+11}{6}=10.83
-\]
-
-### 6. Screenshot Hasil Implementasi
-
-**A. Tampilan MainWindow**
-
-Masukkan screenshot aplikasi yang menampilkan enam karakter beserta statistik total dan rata-rata level.
-
-![Screenshot MainWindow](screenshots/SEBELUM TP8.png)
-
-**B. Tampilan Setelah Perubahan Data**
-
-Untuk menguji sifat dinamis aplikasi, tambahkan karakter baru bernama Athena dengan level 20. Jalankan ulang aplikasi dan masukkan screenshot hasilnya.
-
-![Screenshot setelah perubahan data](screenshots/SESUDAH TP8.png)
-
-Hasil yang diharapkan:
-
-- Total karakter berubah dari 6 menjadi 7.
-- Rata-rata level berubah dari 10.83 menjadi 12.14.
-- Karakter Athena muncul pada daftar karakter.
-
-### 7. Alur Data dan Penerapan MVC
-
-Aplikasi menggunakan pembagian tanggung jawab berdasarkan konsep MVC:
-
-1. **Model:** `Character` dan `CharacterManager` bertanggung jawab mengelola data karakter, operasi data, dan perhitungan statistik.
-2. **View:** `MainWindow` bertanggung jawab menampilkan data karakter dan statistik melalui komponen GUI Swing.
-3. **Controller:** Pada implementasi TP8 ini, Controller khusus belum dibuat. Class `Main` menyiapkan data dan memberikan objek `CharacterManager` kepada `MainWindow`.
-
-Alur data dimulai dari `Main`, yang membuat objek `CharacterManager` dan menambahkan data karakter. Selanjutnya, objek tersebut diberikan kepada `MainWindow`. View mengambil daftar karakter melalui `getAllCharacters()` dan menampilkan setiap karakter menggunakan perulangan. Statistik total dan rata-rata level juga diambil dari Model.
-
-Pemisahan tanggung jawab ini membuat kode lebih terorganisasi, mudah dipahami, dan lebih mudah dikembangkan.
-
-### 8. Pengujian
-
-Pengujian dilakukan untuk memastikan fitur TP8 berjalan sesuai kebutuhan.
-
-| No. | Pengujian | Hasil yang Diharapkan |
-|---:|---|---|
-| 1 | Menjalankan MainWindow | Jendela GUI muncul |
-| 2 | Menampilkan daftar karakter | Enam karakter muncul |
-| 3 | Menghitung total karakter | Menampilkan 6 |
-| 4 | Menghitung rata-rata level | Menampilkan 10.83 |
-| 5 | Menambahkan karakter Athena | Total menjadi 7 |
-| 6 | Menghitung ulang rata-rata | Menampilkan 12.14 |
-
-### 9. Link Google Docs — Analisis TP8
-
-**Dokumen analisis GUI dan MVC:**  
-[https://docs.google.com/document/d/1GW5QQ2DsBKiOWNkFsy8MwOIQVPapip_UMeQ-sIxsrjw/edit?usp=sharing]
-
-Dokumen tersebut berisi pembahasan mengenai:
-
-1. Perbedaan program sekuensial dan event-driven.
-2. Fungsi `SwingUtilities.invokeLater()` dan Event Dispatch Thread.
-3. Penyebab jendela JFrame tidak muncul dan perbaikan menggunakan `setVisible(true)`.
-4. Perbedaan relasi is-a dan has-a.
-5. Penempatan tanggung jawab pengambilan dan penampilan data berdasarkan prinsip MVC.
-
-### 10. Kesimpulan Pengembangan
-
-Melalui TP8, aplikasi Character Manager telah dikembangkan menggunakan Java Swing. Aplikasi dapat menampilkan data karakter secara dinamis, menghitung jumlah karakter, serta menghitung rata-rata level berdasarkan data yang dikelola oleh `CharacterManager`.
-
-Pengembangan ini memberikan pemahaman mengenai GUI, event-driven programming, penggunaan Event Dispatch Thread, dan pembagian tanggung jawab dalam konsep MVC.
+- **Nama:** Arini Balqis
+- **NIM:** 253303621263
+- **Kelas:** 3 Pagi B
+- **Universitas:** Universitas Prima Indonesia
+- **Tahun:** 2026
 
 ---
 
-**Repository GitHub:**  
-https://github.com/arinibalqis/arinibalqis-semester3
+## 1. Deskripsi Project
 
-**Project:** Character Manager — TP3, TP5, dan TP8  
-**Mata Kuliah:** Java Visual Programming (SIH-6406)
+Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk menampilkan dan mengelola informasi karakter. Pada TP10, aplikasi dikembangkan dengan menerapkan sistem tema terpusat menggunakan class `AppTheme.java`.
+
+Pengembangan ini bertujuan membuat tampilan aplikasi lebih konsisten melalui pengaturan warna, font, dan border. Selain itu, aplikasi memiliki kartu karakter dengan warna berdasarkan role, highlight untuk level tinggi, tooltip informasi karakter, dan scrollbar untuk memudahkan pengguna melihat seluruh data.
+
+## 2. Struktur Project
+
+```text
+JavaCHARACTERMANAGER
+│
+├── src
+│   └── com
+│       └── unpri
+│           └── charactermanager
+│               ├── Main.java
+│               │
+│               ├── model
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               │
+│               └── view
+│                   ├── AppTheme.java
+│                   └── MainWindow.java
+│
+├── screenshots
+│   ├── SEBELUM TP10.png
+│   └── SESUDAH TP10.png
+│
+└── README.md
+```
+
+## 3. Implementasi AppTheme
+
+Class `AppTheme.java` ditempatkan di package `view` untuk mengatur tampilan aplikasi secara terpusat.
+
+Implementasi AppTheme mencakup:
+
+- Minimal tiga warna.
+- Minimal tiga jenis font.
+- Border untuk kartu dan panel.
+- Method `colorFor()` untuk menentukan warna berdasarkan role karakter.
+- Warna khusus untuk teks level tinggi.
+
+Dengan adanya AppTheme, pengaturan tampilan tidak perlu ditulis berulang kali di dalam MainWindow.
+
+## 4. Tampilan Aplikasi
+
+### Screenshot Sebelum TP10 (v0.3)
+
+Masukkan screenshot tampilan aplikasi sebelum penerapan tema TP10.
+
+![Screenshot Sebelum TP10](screenshots/SEBELUM%20TP10.png)
+
+### Screenshot Sesudah TP10 (v0.4)
+
+Masukkan screenshot aplikasi setelah menggunakan AppTheme, warna berdasarkan role, dan highlight level.
+
+![Screenshot Sesudah TP10](screenshots/SESUDAH%20TP10.png)
+
+## 5. Implementasi Mini-Challenge
+
+Mini-Challenge pada TP10 adalah memberikan tampilan khusus kepada karakter yang memiliki level minimal 5.
+
+Ketentuan implementasi:
+
+- Level minimal 5 menggunakan teks berwarna emas.
+- Teks level tinggi menggunakan font tebal.
+- Batas level disimpan dalam konstanta bernama `HIGH_LEVEL_LIMIT`.
+- Karakter dengan level di bawah 5 menggunakan warna teks normal.
+
+Konstanta tersebut membuat aturan highlight lebih mudah dikelola dan diubah.
+
+## 6. Data Karakter
+
+Aplikasi menampilkan enam karakter dengan variasi level dan role.
+
+| No. | Nama | Level | Role |
+|---|---|---:|---|
+| 1 | Arthur | 20 | WARRIOR |
+| 2 | Merlin | 15 | MAGE |
+| 3 | Robin | 3 | ARCHER |
+| 4 | Luna | 22 | MAGE |
+| 5 | Arjuna | 25 | WARRIOR |
+| 6 | Raven | 4 | ARCHER |
+
+Total karakter: **6**
+
+Rata-rata level: **14,83**
+
+## 7. Dua Properti Tambahan
+
+### a. Tooltip
+
+Setiap kartu karakter memiliki tooltip yang menampilkan informasi HP, Attack, dan Mana. Properti ini memudahkan pengguna melihat informasi tambahan tanpa membuat tampilan kartu terlalu penuh.
+
+### b. Border Berdasarkan Role
+
+Setiap kartu karakter memiliki border berwarna sesuai role. Warna tersebut membantu pengguna membedakan karakter WARRIOR, MAGE, dan ARCHER dengan lebih mudah.
+
+## 8. Scrollbar
+
+Aplikasi menggunakan `JScrollPane` untuk menyediakan scrollbar horizontal dan vertikal. Dengan fitur ini, pengguna dapat menggeser tampilan ke kanan, kiri, atas, dan bawah ketika area konten lebih besar daripada area jendela.
+
+## 9. Pemisahan Model dan View
+
+Pengaturan warna, font, dan border diletakkan pada package `view`, khususnya class `AppTheme`, karena semuanya berkaitan dengan tampilan aplikasi.
+
+Class `Character` pada package `model` bertanggung jawab menyimpan data karakter seperti nama, level, HP, Attack, Mana, dan role. Model tidak perlu mengetahui warna atau jenis font yang digunakan untuk menampilkan karakter.
+
+Pemisahan ini membuat kode lebih terorganisasi dan memungkinkan perubahan desain tanpa mengubah struktur data karakter.
+
+## 10. Alur Aplikasi
+
+1. `Main.java` membuat objek CharacterManager.
+2. Main menambahkan enam data karakter.
+3. Main membuat objek MainWindow dan memberikan CharacterManager.
+4. MainWindow mengambil data karakter dari CharacterManager.
+5. MainWindow menampilkan kartu karakter menggunakan pengaturan AppTheme.
+6. Pengguna dapat melihat informasi karakter dan menggunakan scrollbar.
+
+## 11. Teknologi yang Digunakan
+
+- Java
+- Java Swing
+- Object-Oriented Programming (OOP)
+- Model dan View
+- Git
+- GitHub
+- Visual Studio Code
+
+## 12. Google Docs – Analisis TP10
+
+Dokumen Google Docs berisi analisis minimal 500 kata mengenai:
+
+1. Getter dan setter pada komponen Swing (JavaBeans).
+2. Penggunaan `setBackground()` dan `setOpaque()`.
+3. Perbedaan `setSize()`, `setPreferredSize()`, dan `pack()`.
+4. Alasan pemetaan warna role ditempatkan pada AppTheme.
+5. Logical font dan penggunaan `deriveFont()`.
+
+**Link Google Docs:**
+
+https://docs.google.com/document/d/1XYF6heQZkCtV-_6eRr6Ozkwap8r4VWcENli-8Owduys/edit?usp=sharing
+## 13. Kesimpulan
+
+Melalui TP10, aplikasi Character Manager dikembangkan dengan sistem tema terpusat menggunakan AppTheme. Pengaturan warna berdasarkan role, highlight level tinggi, tooltip, border, dan scrollbar membuat aplikasi lebih informatif dan mudah digunakan.
+
+Pemisahan pengaturan tampilan pada View dan data karakter pada Model juga membantu menjaga struktur program agar lebih terorganisasi serta mudah dikembangkan.
+
+---

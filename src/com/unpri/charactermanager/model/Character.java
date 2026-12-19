@@ -12,12 +12,10 @@ public class Character {
     private int mana;
     private CharacterType type;
 
-    // Constructor tanpa parameter
     public Character() {
         this("Unknown", 1, 100, 10, 50, CharacterType.WARRIOR);
     }
 
-    // Constructor dengan parameter
     public Character(String name, int level, int hitPoints,
                      int attack, int mana, CharacterType type) {
 
@@ -36,10 +34,9 @@ public class Character {
     public void setName(String name) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException(
-                "Nama karakter tidak boleh kosong."
+                    "Nama karakter tidak boleh kosong."
             );
         }
-
         this.name = name.trim();
     }
 
@@ -50,10 +47,9 @@ public class Character {
     public void setLevel(int level) {
         if (level < 1) {
             throw new IllegalArgumentException(
-                "Level minimal adalah 1."
+                    "Level minimal adalah 1."
             );
         }
-
         this.level = level;
     }
 
@@ -64,10 +60,9 @@ public class Character {
     public void setHitPoints(int hitPoints) {
         if (hitPoints < 0) {
             throw new IllegalArgumentException(
-                "Hit points tidak boleh negatif."
+                    "Hit points tidak boleh negatif."
             );
         }
-
         this.hitPoints = hitPoints;
     }
 
@@ -78,10 +73,9 @@ public class Character {
     public void setAttack(int attack) {
         if (attack < 0) {
             throw new IllegalArgumentException(
-                "Attack tidak boleh negatif."
+                    "Attack tidak boleh negatif."
             );
         }
-
         this.attack = attack;
     }
 
@@ -92,10 +86,9 @@ public class Character {
     public void setMana(int mana) {
         if (mana < 0) {
             throw new IllegalArgumentException(
-                "Mana tidak boleh negatif."
+                    "Mana tidak boleh negatif."
             );
         }
-
         this.mana = mana;
     }
 
@@ -106,10 +99,9 @@ public class Character {
     public void setType(CharacterType type) {
         if (type == null) {
             throw new IllegalArgumentException(
-                "Tipe karakter tidak boleh null."
+                    "Tipe karakter tidak boleh null."
             );
         }
-
         this.type = type;
     }
 
@@ -128,7 +120,6 @@ public class Character {
         }
 
         Character other = (Character) obj;
-
         return name.equalsIgnoreCase(other.name);
     }
 
