@@ -1,29 +1,34 @@
-# Character Manager – TP10
+# Character Manager – TP12
 
-## Character Manager Sprint #4
-### Theming, Properti Komponen & Analisis MVC
+## Character Manager Sprint #5
+### Layout, UI Responsif & Analisis MVC
 
 **Mata Kuliah:** Java Visual (SIH-6406)  
 **CPMK:** 2  
-**SCPMK:** 4
+**SCPMK:** 5  
+**Universitas:** Universitas Prima Indonesia
 
-## Identitas Mahasiswa
+---
+
+## 1. Identitas Mahasiswa
 
 - **Nama:** Arini Balqis
 - **NIM:** 253303621263
 - **Kelas:** 3 Pagi B
-- **Universitas:** Universitas Prima Indonesia
+- **Program Studi:** Sistem Informasi
 - **Tahun:** 2026
 
 ---
 
-## 1. Deskripsi Project
+## 2. Deskripsi Project
 
-Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk menampilkan dan mengelola informasi karakter. Pada TP10, aplikasi dikembangkan dengan menerapkan sistem tema terpusat menggunakan class `AppTheme.java`.
+Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk menampilkan dan mengelola informasi karakter.
 
-Pengembangan ini bertujuan membuat tampilan aplikasi lebih konsisten melalui pengaturan warna, font, dan border. Selain itu, aplikasi memiliki kartu karakter dengan warna berdasarkan role, highlight untuk level tinggi, tooltip informasi karakter, dan scrollbar untuk memudahkan pengguna melihat seluruh data.
+Pada TP12, aplikasi dikembangkan dengan menerapkan layout yang lebih responsif menggunakan BorderLayout. Tampilan aplikasi dibagi menjadi empat wilayah, yaitu header, daftar karakter, legenda role, dan status bar.
 
-## 2. Struktur Project
+Aplikasi juga menggunakan JScrollPane agar daftar karakter dapat digeser ketika ukuran jendela diperkecil.
+
+## 3. Struktur Project
 
 ```text
 JavaCHARACTERMANAGER
@@ -44,56 +49,52 @@ JavaCHARACTERMANAGER
 │                   └── MainWindow.java
 │
 ├── screenshots
-│   ├── SEBELUM TP10.png
-│   └── SESUDAH TP10.png
+│   ├── TP12_SEBELUM.png
+│   ├── TP12_SESUDAH.png
+│   └── TP12_SCROLLBAR.png
 │
 └── README.md
 ```
 
-## 3. Implementasi AppTheme
+## 4. Implementasi Layout TP12
 
-Class `AppTheme.java` ditempatkan di package `view` untuk mengatur tampilan aplikasi secara terpusat.
+Aplikasi menggunakan BorderLayout sebagai layout utama dengan empat wilayah:
 
-Implementasi AppTheme mencakup:
+| Wilayah | Komponen | Fungsi |
+|---|---|---|
+| NORTH | Header dan statistik | Menampilkan judul dan informasi karakter |
+| CENTER | JScrollPane | Menampilkan daftar kartu karakter |
+| EAST | Role Legend | Menampilkan daftar role karakter |
+| SOUTH | Status Bar | Menampilkan status aplikasi dan versi |
 
-- Minimal tiga warna.
-- Minimal tiga jenis font.
-- Border untuk kartu dan panel.
-- Method `colorFor()` untuk menentukan warna berdasarkan role karakter.
-- Warna khusus untuk teks level tinggi.
+### A. Header – NORTH
 
-Dengan adanya AppTheme, pengaturan tampilan tidak perlu ditulis berulang kali di dalam MainWindow.
+Bagian header menampilkan judul Character Manager dan panel statistik.
 
-## 4. Tampilan Aplikasi
+Panel statistik menggunakan GridLayout dengan satu baris dan dua kolom untuk menampilkan total karakter dan rata-rata level.
 
-### Screenshot Sebelum TP10 (v0.3)
+### B. Daftar Karakter – CENTER
 
-Masukkan screenshot tampilan aplikasi sebelum penerapan tema TP10.
+Daftar karakter ditampilkan menggunakan JPanel dengan GridLayout dan ditempatkan dalam JScrollPane.
 
-![Screenshot Sebelum TP10](screenshots/SEBELUM%20TP10.png)
+Penggunaan JScrollPane memungkinkan pengguna melihat seluruh kartu karakter ketika ukuran jendela lebih kecil daripada area konten.
 
-### Screenshot Sesudah TP10 (v0.4)
+### C. Role Legend – EAST
 
-Masukkan screenshot aplikasi setelah menggunakan AppTheme, warna berdasarkan role, dan highlight level.
+Legenda role menggunakan BoxLayout dengan orientasi Y_AXIS.
 
-![Screenshot Sesudah TP10](screenshots/SESUDAH%20TP10.png)
+Data legenda diambil secara dinamis menggunakan `CharacterType.values()`, sehingga daftar role mengikuti isi enum CharacterType.
 
-## 5. Implementasi Mini-Challenge
+### D. Status Bar – SOUTH
 
-Mini-Challenge pada TP10 adalah memberikan tampilan khusus kepada karakter yang memiliki level minimal 5.
+Status bar menggunakan BorderLayout.
 
-Ketentuan implementasi:
+- Bagian kiri menampilkan teks "Character Manager siap digunakan".
+- Bagian kanan menampilkan versi aplikasi "v0.5".
 
-- Level minimal 5 menggunakan teks berwarna emas.
-- Teks level tinggi menggunakan font tebal.
-- Batas level disimpan dalam konstanta bernama `HIGH_LEVEL_LIMIT`.
-- Karakter dengan level di bawah 5 menggunakan warna teks normal.
+## 5. Data Karakter
 
-Konstanta tersebut membuat aturan highlight lebih mudah dikelola dan diubah.
-
-## 6. Data Karakter
-
-Aplikasi menampilkan enam karakter dengan variasi level dan role.
+Aplikasi menampilkan delapan karakter dengan variasi level dan role.
 
 | No. | Nama | Level | Role |
 |---|---|---:|---|
@@ -103,69 +104,100 @@ Aplikasi menampilkan enam karakter dengan variasi level dan role.
 | 4 | Luna | 22 | MAGE |
 | 5 | Arjuna | 25 | WARRIOR |
 | 6 | Raven | 4 | ARCHER |
+| 7 | Diana | 8 | ARCHER |
+| 8 | Thor | 12 | WARRIOR |
 
-Total karakter: **6**
+**Total karakter:** 8
 
-Rata-rata level: **14,83**
+**Rata-rata level:** 13,63
 
-## 7. Dua Properti Tambahan
+## 6. Panel Tambahan
 
-### a. Tooltip
+Panel tambahan yang digunakan adalah panel statistik dengan GridLayout berukuran 1 baris dan 2 kolom.
 
-Setiap kartu karakter memiliki tooltip yang menampilkan informasi HP, Attack, dan Mana. Properti ini memudahkan pengguna melihat informasi tambahan tanpa membuat tampilan kartu terlalu penuh.
+Layout ini dipilih karena informasi total karakter dan rata-rata level perlu ditampilkan secara sejajar dan memiliki ukuran ruang yang seimbang.
 
-### b. Border Berdasarkan Role
+FlowLayout tidak dipilih karena posisi komponen dapat berubah mengikuti ruang yang tersedia dan kurang sesuai untuk tampilan statistik yang ingin dibuat sejajar.
 
-Setiap kartu karakter memiliki border berwarna sesuai role. Warna tersebut membantu pengguna membedakan karakter WARRIOR, MAGE, dan ARCHER dengan lebih mudah.
+## 7. Struktur Panel Bersarang
 
-## 8. Scrollbar
+Aplikasi menggunakan JPanel utama dengan BorderLayout sebagai wadah seluruh komponen tampilan. Di bagian NORTH terdapat panel header yang menggunakan BorderLayout dan panel statistik yang menggunakan GridLayout. Bagian CENTER berisi JScrollPane yang membungkus panel kartu karakter. Sementara itu, bagian EAST menggunakan BoxLayout untuk legenda role dan bagian SOUTH menggunakan BorderLayout untuk status aplikasi.
 
-Aplikasi menggunakan `JScrollPane` untuk menyediakan scrollbar horizontal dan vertikal. Dengan fitur ini, pengguna dapat menggeser tampilan ke kanan, kiri, atas, dan bawah ketika area konten lebih besar daripada area jendela.
+## 8. Screenshot TP12
 
-## 9. Pemisahan Model dan View
+### A. Sebelum TP12 (v0.4)
 
-Pengaturan warna, font, dan border diletakkan pada package `view`, khususnya class `AppTheme`, karena semuanya berkaitan dengan tampilan aplikasi.
+Screenshot ini menunjukkan tampilan aplikasi sebelum penerapan layout TP12.
 
-Class `Character` pada package `model` bertanggung jawab menyimpan data karakter seperti nama, level, HP, Attack, Mana, dan role. Model tidak perlu mengetahui warna atau jenis font yang digunakan untuk menampilkan karakter.
+![TP12 Sebelum](screenshots/TP12_SEBELUM.png)
 
-Pemisahan ini membuat kode lebih terorganisasi dan memungkinkan perubahan desain tanpa mengubah struktur data karakter.
+### B. Sesudah TP12 (v0.5)
 
-## 10. Alur Aplikasi
+Screenshot ini menunjukkan tampilan aplikasi setelah menggunakan BorderLayout, legenda role, panel statistik, dan status bar.
 
-1. `Main.java` membuat objek CharacterManager.
-2. Main menambahkan enam data karakter.
-3. Main membuat objek MainWindow dan memberikan CharacterManager.
-4. MainWindow mengambil data karakter dari CharacterManager.
-5. MainWindow menampilkan kartu karakter menggunakan pengaturan AppTheme.
-6. Pengguna dapat melihat informasi karakter dan menggunakan scrollbar.
+![TP12 Sesudah](screenshots/TP12_SESUDAH.png)
 
-## 11. Teknologi yang Digunakan
+### C. Tampilan Scrollbar
+
+Screenshot ini menunjukkan aplikasi setelah ukuran jendela diperkecil sehingga scrollbar dapat digunakan untuk melihat daftar karakter.
+
+![TP12 Scrollbar](screenshots/TP12_SCROLLBAR.png)
+
+## 9. Pengamatan Resize Jendela
+
+| Kondisi | Prediksi | Hasil Pengamatan |
+|---|---|---|
+| Ukuran awal | Komponen tampil pada empat wilayah | Header, daftar karakter, legenda, dan status bar terlihat |
+| Jendela dilebarkan | Area CENTER memperoleh ruang lebih luas | Kartu karakter memiliki ruang tampilan lebih besar |
+| Jendela dikecilkan | Scrollbar membantu melihat konten | Daftar karakter dapat digeser untuk melihat konten |
+
+## 10. Penggunaan Layout Manager
+
+Beberapa layout manager digunakan sesuai kebutuhan masing-masing panel:
+
+- **BorderLayout:** mengatur empat wilayah utama aplikasi.
+- **GridLayout:** menyusun kartu karakter dan statistik secara teratur.
+- **BoxLayout:** menyusun legenda role secara vertikal.
+
+Layout manager dipilih agar komponen dapat menyesuaikan ukuran jendela tanpa menggunakan `setLayout(null)` dan pengaturan posisi manual melalui `setBounds()`.
+
+## 11. Pemisahan Model dan View
+
+Seluruh kode layout ditempatkan di package `view` karena layout berkaitan dengan tampilan antarmuka pengguna.
+
+Package `model` tetap bertanggung jawab terhadap data karakter, seperti nama, level, HP, attack, mana, dan role.
+
+Pemisahan ini membuat perubahan tampilan dapat dilakukan tanpa mengubah struktur data karakter. Contohnya, daftar karakter yang awalnya ditampilkan menggunakan JLabel dapat dikembangkan menjadi JTable tanpa harus mengubah class Character.
+
+## 12. Teknologi yang Digunakan
 
 - Java
 - Java Swing
-- Object-Oriented Programming (OOP)
-- Model dan View
-- Git
-- GitHub
+- BorderLayout
+- GridLayout
+- BoxLayout
+- JScrollPane
+- Object-Oriented Programming
+- Git dan GitHub
 - Visual Studio Code
 
-## 12. Google Docs – Analisis TP10
+## 13. Google Docs – Analisis TP12
 
 Dokumen Google Docs berisi analisis minimal 500 kata mengenai:
 
-1. Getter dan setter pada komponen Swing (JavaBeans).
-2. Penggunaan `setBackground()` dan `setOpaque()`.
-3. Perbedaan `setSize()`, `setPreferredSize()`, dan `pack()`.
-4. Alasan pemetaan warna role ditempatkan pada AppTheme.
-5. Logical font dan penggunaan `deriveFont()`.
+1. Masalah penggunaan setLayout(null) dan setBounds().
+2. Layout default JPanel dan content pane JFrame.
+3. Perilaku lima wilayah BorderLayout.
+4. Perbandingan GridLayout dan BoxLayout.
+5. Pemisahan Model dan View serta fungsi revalidate() dan repaint().
 
 **Link Google Docs:**
 
-https://docs.google.com/document/d/1XYF6heQZkCtV-_6eRr6Ozkwap8r4VWcENli-8Owduys/edit?usp=sharing
-## 13. Kesimpulan
+(https://docs.google.com/document/d/1jILKZAvlQfe4SmCK_O3M76NmIVxPFF4VCrKsiCA-ceA/edit?usp=sharing)
 
-Melalui TP10, aplikasi Character Manager dikembangkan dengan sistem tema terpusat menggunakan AppTheme. Pengaturan warna berdasarkan role, highlight level tinggi, tooltip, border, dan scrollbar membuat aplikasi lebih informatif dan mudah digunakan.
+## 14. Kesimpulan
 
-Pemisahan pengaturan tampilan pada View dan data karakter pada Model juga membantu menjaga struktur program agar lebih terorganisasi serta mudah dikembangkan.
+Melalui TP12, aplikasi Character Manager dikembangkan dengan tata letak yang lebih terstruktur dan responsif menggunakan BorderLayout, GridLayout, dan BoxLayout.
 
----
+Penggunaan JScrollPane membantu pengguna melihat daftar karakter ketika ukuran jendela berubah. Pemisahan kode tampilan dan data juga membuat aplikasi lebih mudah dipelihara serta dikembangkan.
+

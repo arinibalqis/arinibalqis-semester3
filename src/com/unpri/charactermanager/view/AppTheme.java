@@ -3,10 +3,10 @@ package com.unpri.charactermanager.view;
 
 import com.unpri.charactermanager.model.CharacterType;
 
-import javax.swing.BorderFactory;
-import javax.swing.border.Border;
 import java.awt.Color;
 import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.border.Border;
 
 public final class AppTheme {
 
@@ -21,64 +21,69 @@ public final class AppTheme {
             Color.WHITE;
 
     public static final Color TEXT_PRIMARY =
-            new Color(35, 42, 52);
+            new Color(45, 55, 65);
 
     public static final Color TEXT_SECONDARY =
-            new Color(105, 115, 125);
+            new Color(110, 120, 130);
 
     public static final Color GOLD =
-            new Color(212, 160, 23);
+            new Color(205, 160, 35);
 
-    // Role colors
+    public static final Color BORDER_COLOR =
+            new Color(220, 225, 230);
+
     public static final Color WARRIOR_COLOR =
-            new Color(220, 95, 80);
+            new Color(210, 95, 80);
 
     public static final Color MAGE_COLOR =
-            new Color(120, 95, 200);
+            new Color(125, 100, 190);
 
     public static final Color ARCHER_COLOR =
-            new Color(55, 155, 105);
+            new Color(55, 155, 115);
 
     // Fonts
     public static final Font TITLE_FONT =
-            new Font(Font.SANS_SERIF, Font.BOLD, 24);
+            new Font(Font.SANS_SERIF, Font.BOLD, 27);
+
+    public static final Font LABEL_FONT =
+            new Font(Font.MONOSPACED, Font.BOLD, 16);
 
     public static final Font BODY_FONT =
             new Font(Font.SANS_SERIF, Font.PLAIN, 14);
 
-    public static final Font LABEL_FONT =
-            new Font(Font.MONOSPACED, Font.BOLD, 14);
-
     // Borders
+    public static final Border PANEL_BORDER =
+            BorderFactory.createEmptyBorder(15, 15, 15, 15);
+
     public static final Border CARD_BORDER =
             BorderFactory.createCompoundBorder(
-                    BorderFactory.createLineBorder(
-                            new Color(220, 225, 230)
-                    ),
-                    BorderFactory.createEmptyBorder(
-                            12, 14, 12, 14
-                    )
+                    BorderFactory.createLineBorder(BORDER_COLOR),
+                    BorderFactory.createEmptyBorder(12, 12, 12, 12)
             );
 
-    public static final Border PANEL_BORDER =
-            BorderFactory.createEmptyBorder(
-                    18, 18, 18, 18
+    public static final Border SECTION_BORDER =
+            BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(BORDER_COLOR),
+                    BorderFactory.createEmptyBorder(10, 10, 10, 10)
             );
 
+    // Role color mapping
     public static Color colorFor(CharacterType type) {
 
         if (type == null) {
             return TEXT_SECONDARY;
         }
 
-        switch (type) {
-            case WARRIOR:
+        String role = type.name();
+
+        switch (role) {
+            case "WARRIOR":
                 return WARRIOR_COLOR;
 
-            case MAGE:
+            case "MAGE":
                 return MAGE_COLOR;
 
-            case ARCHER:
+            case "ARCHER":
                 return ARCHER_COLOR;
 
             default:
